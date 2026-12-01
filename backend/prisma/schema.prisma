@@ -1,0 +1,147 @@
+// 1. Generator Block (Prisma Client banata hai)
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 2. Datasource Block (Database se connect karta hai)
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 3. Updated Complaint Model (ILC Fields ke sath)
+model Complaint {
+  id            String   @id @default(uuid())
+  trackingToken String   @unique @default(cuid())
+  
+  learnerName   String
+  learnerId     String   
+  learnerEmail  String
+  
+  // New ILC Specific Fields
+  courseName    String?
+  
+  // Categorization
+  category      String   // Main Category (e.g. "Payment Issues")
+  subCategory   String?  // Detailed (e.g. "Refund Request")
+  
+  // Routing & SLA
+  priority      Priority @default(LOW)
+  department    Department @default(SUPPORT)
+  slaTarget     DateTime? // When should this be resolved? (Deprecated - use resolutionDeadline)
+  
+  // Enhanced SLA Fields
+  firstResponseDeadline   DateTime? // Deadline for first response
+  resolutionDeadline      DateTime? // Deadline for final resolution
+  escalationTriggerHours  Int?      // Hours before escalation
+  firstResponseTime       DateTime? // Actual time of first response
+  
+  isEscalated   Boolean  @default(false)
+  isApproved    Boolean  @default(false) // Admin approval status
+  resolutionSummary String? // Visible to Learner
+  notifiedStatuses  String[] @default([]) // Tracks emailed statuses
+
+  title         String
+  description   String
+  status        String   @default("OPEN")
+  attachmentUrl String?
+  assignedTo    Staff?   @relation(fields: [staffId], references: [id])
+  staffId       String?
+  notes         Note[]
+  auditLogs     AuditLog[]
+  
+  // Feedback
+  rating        Int?     // 1-5 Stars
+  feedbackComment String? // Optional comment
+
+  createdAt     DateTime @default(now())
+  closedAt      DateTime?
+
+  @@index([trackingToken])
+  @@index([status])
+  @@index([department])
+  @@index([isEscalated])
+  @@index([learnerEmail])
+
+  @@map("complaints")
+}
+
+// 4. Audit Log (Timeline)
+model AuditLog {
+  id          String   @id @default(uuid())
+  
+  action      String   // e.g. "STATUS_CHANGE", "NOTE_ADDED", "ASSIGNED"
+  details     String   // e.g. "Changed status from OPEN to IN_PROGRESS"
+  
+  complaint   Complaint @relation(fields: [complaintId], references: [id])
+  complaintId String
+  
+  actor       Staff?    @relation(fields: [actorId], references: [id]) // Nullable because system might auto-escalate
+  actorId     String?
+
+  timestamp   DateTime @default(now())
+
+  @@map("audit_logs")
+}
+
+model Staff {
+  id            String   @id @default(uuid())
+  name          String
+  email         String   @unique
+  role          Role     @default(STAFF)
+  department    Department @default(SUPPORT)
+  
+  assignedComplaints Complaint[]
+  writtenNotes       Note[]
+  auditLogs          AuditLog[]
+  
+  password      String   @default("123456") // Default for existing users
+
+  @@map("staff")
+}
+
+model Note {
+  id            String   @id @default(uuid())
+  content       String   @db.Text
+  createdAt     DateTime @default(now())
+  
+  complaint     Complaint @relation(fields: [complaintId], references: [id])
+  complaintId   String
+  
+  author        Staff     @relation(fields: [staffId], references: [id])
+  staffId       String
+
+  @@map("notes")
+}
+
+enum Role {
+  MASTER
+  ADMIN
+  STAFF
+}
+
+// Enums for Standardization
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum Status {
+  PENDING
+  OPEN
+  IN_PROGRESS
+  RESOLVED_PENDING // Waiting for Master Admin Approval
+  RESOLVED         // Final Status (Approved)
+  REOPENED         // Student unsatisfied
+}
+
+enum Department {
+  SUPPORT
+  ADMISSIONS
+  TUTORS
+  FINANCE
+  REGISTRAR
+  QUALITY_ASSURANCE
+}

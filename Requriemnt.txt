@@ -1,0 +1,110 @@
+
+
+📘 Project Summary
+Complaint Management System for Online College
+Project Title
+Design and Implementation of a Centralized Complaint Management System
+________________________________________
+1. Background
+The college delivers online education through a digital portal and operates multiple departments including Customer Support, Admissions & Enrollment, LMS Management, Tutors & Assessors, Accounts, Certification, and IT Support.
+Currently, learner complaints are handled through emails and manual follow-ups, which can lead to delays, lack of visibility, and inconsistent responses. As the number of learners grows, there is a need for a structured, transparent, and auditable complaint handling system.
+________________________________________
+2. Project Objective
+The objective of this project is to design and implement a centralized Complaint Management System (CMS) that allows learners to submit complaints online and enables internal teams to manage, track, resolve, and escalate complaints efficiently within defined timelines (SLAs).
+________________________________________
+3. Scope of the System
+Learner Side (Front Portal)
+•	Online complaint submission form
+•	Selection of main category and sub-category
+•	Upload supporting documents
+•	Automatic complaint ticket ID generation
+•	Real-time status tracking
+•	Notifications via email and portal
+•	Ability to confirm resolution or reopen complaint
+Admin & Staff Side (Back Portal)
+•	Central complaint dashboard
+•	Complaint validation and prioritization
+•	Automatic department assignment
+•	Staff-level assignment
+•	Status updates and internal notes
+•	SLA monitoring and escalation
+•	Reporting and analytics
+________________________________________
+4. Departments Covered
+The system will support complaint handling across all college departments, including:
+•	Customer Support
+•	Admissions & Enrollment
+•	Accounts & Finance
+•	LMS Portal Management
+•	Tutors / Faculty
+•	Assessment Team
+•	Certification Team
+•	IT & Technical Support
+•	Quality Assurance (QA) & Management
+________________________________________
+5. Complaint Categories
+Complaints will be structured using main categories and sub-categories, such as:
+•	Admission & Enrollment Issues
+•	Payment & Accounts Issues
+•	LMS Portal & Technical Issues
+•	Course & Academic Issues
+•	Tutor / Faculty Issues
+•	Assignment & Assessment Issues
+•	Certificate & Results Issues
+•	Customer Support Experience
+•	General & Other Issues
+This structure ensures accurate routing and faster resolution.
+________________________________________
+6. Complaint Workflow Overview
+1.	Learner submits a complaint through the portal
+2.	System generates a complaint ticket ID
+3.	Complaint is reviewed by Admin / QA
+4.	Valid complaints are assigned to the relevant department
+5.	Department investigates and resolves the issue
+6.	Learner is notified and confirms satisfaction
+7.	Complaint is closed or escalated if unresolved
+________________________________________
+7. SLA & Escalation Management
+The system includes Service Level Agreement (SLA) monitoring to ensure timely handling of complaints.
+•	SLA timers start automatically upon complaint submission
+•	Defined response and resolution timelines per complaint type
+•	Automatic escalation to senior staff if SLAs are breached
+•	Priority handling for critical issues (payments, certificates)
+This ensures accountability and consistent service quality.
+________________________________________
+8. Key Benefits
+•	Improved learner satisfaction and trust
+•	Clear ownership and accountability
+•	Reduced manual emails and follow-ups
+•	Faster issue resolution
+•	Management visibility and reporting
+•	Audit-ready complaint records
+•	Scalable system for future growth
+________________________________________
+9. Target Users
+•	Learners
+•	Customer Support Team
+•	Admissions & Enrollment Team
+•	Accounts Team
+•	LMS & IT Teams
+•	Tutors & Assessors
+•	Certification Team
+•	QA Team
+•	Senior Management
+________________________________________
+10. Conclusion
+The Complaint Management System will provide a professional, transparent, and efficient framework for handling learner complaints across all departments. By combining structured workflows, SLA monitoring, and escalation mechanisms, the system will enhance operational efficiency, protect the college’s reputation, and support long-term scalability.
+
+
+“SLA Monitoring ensures every complaint is responded to and resolved within defined timelines, with automatic escalation to management if delays occur.”
+
+Complaint Type	Priority	First Response Time	Resolution Time	Escalation Trigger
+General Query / Feedback	Low	Within 48 hours	5–7 working days	After 7 days
+Admission & Enrollment Issues	Medium	Within 24 hours	3–5 working days	After 5 days
+LMS / Technical Issues	High	Within 24 hours	2–3 working days	After 3 days
+Assignment / Assessment Issues	High	Within 24 hours	3 working days	After 3 days
+Tutor / Academic Support Issues	Medium	Within 24 hours	3–5 working days	After 5 days
+Payment & Accounts Issues	Critical	Within 12–24 hours	1–2 working days	After 48 hours
+Certificate & Results Issues	Critical	Within 24 hours	2 working days	After 48 hours
+
+
